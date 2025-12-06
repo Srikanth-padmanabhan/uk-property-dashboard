@@ -7,3 +7,4 @@ python-dotenv
 groq
 python-multipart
 starlette
+itsdangerous

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+requests
+beautifulsoup4
+jinja2
+python-dotenv
+groq
+python-multipart
+starlette

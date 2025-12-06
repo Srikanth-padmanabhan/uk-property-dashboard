@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login – Property Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 flex items-center justify-center px-4"
+  >
+    <div class="w-full max-w-md mx-auto">
+      <!-- Small brand / title on top for larger screens -->
+      <div class="hidden sm:flex items-center justify-center mb-4 text-xs text-slate-500">
+        <span class="uppercase tracking-[0.16em]">Property Dashboard</span>
+      </div>
+
+      <div
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-slate-200 px-5 py-6 sm:px-7 sm:py-7"
+      >
+        <!-- Logo / Title block -->
+        <div class="flex items-center gap-3 mb-4">
+          <div
+            class="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm shadow-sm"
+          >
+            PD
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-semibold text-slate-900">
+              Property Dashboard
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Sign in to access your property comparison dashboard.
+            </p>
+          </div>
+        </div>
+
+        {% if error %}
+        <div
+          class="mb-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"
+        >
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post" action="/login" class="space-y-4">
+          <div>
+            <label
+              for="username"
+              class="block text-sm font-medium text-slate-700"
+            >
+              Username
+            </label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              required
+              class="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 placeholder:text-slate-400"
+              placeholder="demo@example.com"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label
+                for="password"
+                class="block text-sm font-medium text-slate-700"
+              >
+                Password
+              </label>
+              <button
+                type="button"
+                id="togglePassword"
+                class="text-xs text-indigo-600 hover:text-indigo-700 focus:outline-none"
+              >
+                Show
+              </button>
+            </div>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              class="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 placeholder:text-slate-400"
+              placeholder="demo123"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-50"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <div class="mt-4 flex items-start justify-between gap-3">
+          <p class="text-xs text-slate-500">
+            Demo credentials (if you keep defaults):<br />
+            <span class="font-mono">demo@example.com / demo123</span>
+          </p>
+          <p class="text-[11px] text-slate-400 text-right hidden sm:block">
+            For demo and testing use only.
+          </p>
+        </div>
+      </div>
+
+      <!-- Small footer text -->
+      <p
+        class="mt-4 text-[11px] text-slate-400 text-center"
+      >
+        © {{ year or "2025" }} Property Dashboard – Demo environment
+      </p>
+    </div>
+
+    <script>
+      // Simple password show/hide toggle
+      const togglePasswordBtn = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener("click", () => {
+          const isPassword = passwordInput.type === "password";
+          passwordInput.type = isPassword ? "text" : "password";
+          togglePasswordBtn.textContent = isPassword ? "Hide" : "Show";
+        });
+      }
+    </script>
+  </body>
+</html>

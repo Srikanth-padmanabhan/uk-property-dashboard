@@ -30,18 +30,15 @@
           class="h-10 w-10 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin"
         ></div>
         <div class="text-sm font-medium text-slate-700">
-          Scraping listings from selected sites…
+          Scraping listings &amp; generating AI insights...
         </div>
-        <p class="text-xs text-slate-500">
-          This may take a few seconds depending on the location and sites.
-        </p>
       </div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <!-- Header -->
       <header
-        class="mb-6 sm:mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
           <div
@@ -53,74 +50,30 @@
             <span
               class="text-[11px] font-medium uppercase tracking-[0.14em] text-indigo-700"
             >
-              AI Rental Insights
+              AI Property Insights
             </span>
           </div>
-
           <h1
             class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900"
           >
-            UK Property Compare Dashboard
+            UK Property Dashboard
           </h1>
           <p class="mt-1 text-sm sm:text-base text-slate-600 max-w-xl">
-            Compare rental listings from UK property sites side-by-side, with
-            AI-generated highlights for each property.
+            Search UK listings from OnTheMarket, Rightmove, Gumtree or
+            SpareRoom with AI-generated summaries and indicative yields.
           </p>
-        </div>
-
-        <div
-          class="flex flex-col items-start sm:items-end gap-1 text-xs sm:text-[11px] text-slate-500"
-        >
-          <span class="uppercase tracking-[0.16em] text-slate-500">
-            Demo Only
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1"
-          >
-            <span
-              class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-amber-100 text-amber-700 text-xs"
-            >
-              !
-            </span>
-            Respect each site's Terms of Service.
-          </span>
         </div>
       </header>
 
       <!-- Search & Controls -->
       <section
-        class="mb-6 sm:mb-8 bg-white shadow-sm rounded-2xl border border-slate-200"
+        class="mb-8 bg-white shadow-sm rounded-2xl border border-slate-200"
       >
-        <div
-          class="border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
-        >
-          <div>
-            <h2 class="text-sm font-semibold text-slate-900">
-              Search properties
-            </h2>
-            <p class="text-xs text-slate-500">
-              Enter a location and choose two sites to compare their listings.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-500">
-            <span
-              class="inline-flex h-6 items-center rounded-full border border-slate-200 px-2 bg-slate-50"
-            >
-              🔍 Live scraped data
-            </span>
-            <span
-              class="inline-flex h-6 items-center rounded-full border border-slate-200 px-2 bg-slate-50"
-            >
-              🤖 AI summary per listing
-            </span>
-          </div>
-        </div>
-
         <form
           id="compareForm"
           method="post"
           action="/compare"
-          class="px-4 sm:px-6 py-4 sm:py-5 flex flex-col gap-4 lg:flex-row lg:items-end"
+          class="px-4 sm:px-6 py-5 flex flex-col gap-4 lg:flex-row lg:items-end"
         >
           <!-- Location -->
           <div class="flex-1">
@@ -131,10 +84,6 @@
               Location / Keyword
             </label>
             <div class="mt-1.5 relative">
-              <span
-                class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm"
-                >📍</span
-              >
               <input
                 type="text"
                 id="search_location"
@@ -142,486 +91,289 @@
                 required
                 value="{{ search_location }}"
                 placeholder="e.g. London, Manchester, Birmingham"
-                class="block w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 placeholder:text-slate-400"
+                class="block w-full rounded-xl border border-slate-300 bg-white pl-3 pr-3 py-2.5 text-sm text-slate-900 shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
               />
             </div>
+            <p class="mt-1 text-[11px] text-slate-500">
+              Try area names (e.g. “Walthamstow”, “Leeds city centre”) or towns.
+            </p>
           </div>
 
-          <!-- Site selectors -->
-          <div
-            class="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-2 lg:w-[280px]"
-          >
-            <div>
-              <label
-                for="left_site"
-                class="block text-xs font-medium uppercase tracking-[0.12em] text-slate-600"
-                >Left Site</label
-              >
-              <select
-                id="left_site"
-                name="left_site"
-                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-              >
-                <option
-                  value="spareroom"
-                  {% if left_site == "spareroom" %}selected{% endif %}
-                >
-                  SpareRoom
-                </option>
-                <option
-                  value="gumtree"
-                  {% if left_site == "gumtree" %}selected{% endif %}
-                >
-                  Gumtree
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label
-                for="right_site"
-                class="block text-xs font-medium uppercase tracking-[0.12em] text-slate-600"
-                >Right Site</label
-              >
-              <select
-                id="right_site"
-                name="right_site"
-                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-              >
-                <option
-                  value="spareroom"
-                  {% if right_site == "spareroom" %}selected{% endif %}
-                >
-                  SpareRoom
-                </option>
-                <option
-                  value="gumtree"
-                  {% if right_site == "gumtree" %}selected{% endif %}
-                >
-                  Gumtree
-                </option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Button -->
-          <div class="flex gap-2">
-            <button
-              id="compareButton"
-              type="submit"
-              class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-50"
+          <!-- Site selector -->
+          <div class="lg:w-[220px]">
+            <label
+              for="site"
+              class="block text-xs font-medium uppercase tracking-[0.12em] text-slate-600"
+              >Site</label
             >
-              <span class="mr-1.5 text-base">⚖️</span>
-              <span class="label">Compare</span>
-            </button>
+            <select
+              id="site"
+              name="site"
+              class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+            >
+              <option
+                value="onthemarket"
+                {% if site == "onthemarket" %}selected{% endif %}
+              >
+                OnTheMarket (For Sale)
+              </option>
+              <option
+                value="rightmove"
+                {% if site == "rightmove" %}selected{% endif %}
+              >
+                Rightmove (For Sale)
+              </option>
+              <option
+                value="gumtree"
+                {% if site == "gumtree" %}selected{% endif %}
+              >
+                Gumtree (Property Classifieds)
+              </option>
+              <!-- <option
+                value="spareroom"
+                {% if site == "spareroom" %}selected{% endif %}
+              >
+                SpareRoom (Rooms to Let)
+              </option> -->
+            </select>
           </div>
+
+          <!-- Submit button -->
+          <button
+            id="compareButton"
+            type="submit"
+            class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+          >
+            <span class="label">Search</span>
+          </button>
         </form>
-
-        <!-- Summary strip -->
-        <div
-          class="border-t border-slate-200 px-4 sm:px-6 py-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
-        >
-          <div class="flex items-center gap-2">
-            <div
-              class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 border border-slate-200 text-slate-500 text-sm"
-            >
-              📌
-            </div>
-            <div>
-              <p class="text-slate-500">Current search</p>
-              <p class="text-slate-900 font-medium truncate">
-                {{ search_location or "No location selected" }}
-              </p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <div
-              class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 text-sm"
-            >
-              🏠
-            </div>
-            <div>
-              <p class="text-slate-500">Total properties</p>
-              <p class="text-slate-900 font-medium">
-                {{
-                  (properties_left|length if properties_left else 0)
-                  + (properties_right|length if properties_right else 0)
-                }}
-              </p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <div
-              class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sky-50 border border-sky-200 text-sky-600 text-sm"
-            >
-              🤖
-            </div>
-            <div>
-              <p class="text-slate-500">AI insights</p>
-              <p class="text-slate-900 font-medium">
-                Generated per listing (when available)
-              </p>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <!-- Errors -->
-      {% if error_left or error_right %}
-      <section class="mb-5 grid grid-cols-1 md:grid-cols-2 gap-3">
-        {% if error_left %}
-        <div
-          class="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2.5 rounded-xl flex items-start gap-2"
-        >
-          <span class="mt-0.5 text-base">⛔</span>
-          <p>{{ error_left }}</p>
-        </div>
-        {% endif %} {% if error_right %}
-        <div
-          class="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2.5 rounded-xl flex items-start gap-2"
-        >
-          <span class="mt-0.5 text-base">⛔</span>
-          <p>{{ error_right }}</p>
-        </div>
-        {% endif %}
-      </section>
+      {% if error %}
+      <div
+        class="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2.5 rounded-xl mb-4"
+      >
+        {{ error }}
+      </div>
       {% endif %}
 
-      <!-- Empty state (only when no data at all) -->
-      {% if not properties_left and not properties_right and not (error_left or error_right) %}
-      <section
-        class="mt-2 sm:mt-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 sm:px-6 py-8 sm:py-10 text-center"
-      >
-        <div
-          class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-slate-200 shadow-sm mb-3"
-        >
-          <span class="text-2xl">🏙️</span>
-        </div>
-        <h2 class="text-lg font-semibold text-slate-900">
-          Start by searching a location
-        </h2>
-        <p class="mt-1 text-sm text-slate-600 max-w-md mx-auto">
-          Type a UK city, postcode, or keyword above, choose two sites, and
-          click <span class="font-semibold">Compare</span> to view listings
-          side-by-side.
-        </p>
-      </section>
-      {% endif %}
-
-      <!-- Comparison Grid -->
-      {% if properties_left or properties_right %}
-      <section
-        class="mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
-      >
-        <!-- Left Column -->
+      {% if properties %}
+      <section>
         <div
           class="bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col"
         >
           <div
-            class="px-4 sm:px-5 py-3 flex items-center justify-between border-b border-slate-200"
+            class="px-5 py-3 flex items-center justify-between border-b border-slate-200"
           >
-            <div class="flex items-center gap-2">
-              <div
-                class="h-9 w-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 text-sm font-semibold"
-              >
-                L
-              </div>
-              <div>
-                <h2 class="text-sm font-semibold text-slate-900">
-                  {{ left_site|capitalize }} Results
-                </h2>
-                <p class="text-[11px] text-slate-500">
-                  {{ properties_left|length }} properties
-                </p>
-              </div>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="text-sm font-semibold">
+                {% if site == "rightmove" %}
+                  Rightmove Results
+                {% elif site == "gumtree" %}
+                  Gumtree Results
+                {% elif site == "spareroom" %}
+                  SpareRoom Results
+                {% else %}
+                  OnTheMarket Results
+                {% endif %}
+              </h2>
+              <p class="text-[11px] text-slate-500">
+                AI summaries and yield lines are indicative only — not financial
+                advice.
+              </p>
             </div>
-            <span
-              class="text-[11px] uppercase tracking-[0.14em] text-slate-500 bg-slate-50 border border-slate-200 rounded-full px-3 py-1"
-            >
-              Left column
-            </span>
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+              <span
+                class="inline-flex items-center gap-1 rounded-full bg-slate-100 border border-slate-200 px-2 py-0.5"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+                <span class="font-medium">
+                  {% if site == "rightmove" %}
+                    Rightmove
+                  {% elif site == "gumtree" %}
+                    Gumtree
+                  {% elif site == "spareroom" %}
+                    SpareRoom
+                  {% else %}
+                    OnTheMarket
+                  {% endif %}
+                </span>
+              </span>
+              <span>{{ properties|length }} properties</span>
+            </div>
           </div>
 
-          <div
-            class="p-3 sm:p-4 space-y-3 overflow-y-auto max-h-[70vh] pr-1 sm:pr-2"
-          >
-            {% if properties_left %}
-            {% for p in properties_left %}
+          <div class="p-4 space-y-3 overflow-y-auto max-h-[70vh] pr-2">
+            {% for p in properties %}
             <a
               href="{{ p.link }}"
               target="_blank"
-              class="group flex gap-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 hover:shadow-sm transition p-2.5 sm:p-3"
+              class="group flex gap-3 sm:gap-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50 transition p-3"
             >
-              {% if p.image_url %}
+              <!-- Image column -->
               <div
-                class="flex-shrink-0 w-24 sm:w-28 h-24 overflow-hidden rounded-lg bg-slate-100"
+                class="relative w-28 h-24 sm:w-32 sm:h-24 rounded-lg bg-slate-100 flex-shrink-0 overflow-hidden border border-slate-200"
               >
+                {% if p.image_url %}
                 <img
                   src="{{ p.image_url }}"
-                  alt="Property image"
-                  class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform"
+                  alt="{{ p.title }}"
                   loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                 />
-              </div>
-              {% else %}
-              <div
-                class="flex-shrink-0 w-24 sm:w-28 h-24 rounded-lg bg-slate-100 flex items-center justify-center text-[11px] text-slate-400"
-              >
-                No image
-              </div>
-              {% endif %}
-
-              <div class="flex flex-col justify-between flex-1 min-w-0">
-                <div>
-                  <div
-                    class="text-sm font-semibold text-slate-900 line-clamp-2"
-                  >
-                    {{ p.title }}
-                  </div>
-                  <div
-                    class="mt-1 flex items-center gap-1.5 text-[11px] text-slate-600"
-                  >
-                    <span class="text-slate-400">📍</span>
-                    <span class="truncate">{{ p.location }}</span>
-                  </div>
-                </div>
-
+                {% else %}
                 <div
-                  class="mt-2 flex flex-wrap items-center justify-between gap-2"
+                  class="w-full h-full flex items-center justify-center text-[10px] text-slate-400"
                 >
+                  No image
+                </div>
+                {% endif %}
+
+                <!-- Small flags in corner -->
+                <div class="absolute top-1 left-1 space-y-0.5">
+                  {% if p.new_build == "Yes" %}
                   <span
-                    class="inline-flex items-baseline gap-1 text-sm font-semibold text-emerald-700"
+                    class="inline-flex items-center rounded-full bg-indigo-600/90 text-[9px] font-semibold text-white px-1.5 py-0.5 shadow-sm"
+                    >New build</span
                   >
-                    {{ p.price }}
-                  </span>
-                  <div class="flex items-center gap-1.5">
-                    <span
-                      class="text-[10px] uppercase tracking-[0.14em] text-slate-600 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200"
-                    >
-                      {{ p.source }}
-                    </span>
-                    <span
-                      class="hidden sm:inline-flex items-center text-[10px] text-slate-500 gap-1"
-                    >
-                      <span
-                        class="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                      ></span>
-                      AI analysed
-                    </span>
-                  </div>
+                  {% endif %}
+                  {% if p.chain_free == "Yes" %}
+                  <span
+                    class="inline-flex items-center rounded-full bg-emerald-600/90 text-[9px] font-semibold text-white px-1.5 py-0.5 shadow-sm"
+                    >Chain free</span
+                  >
+                  {% endif %}
+                  {% if p.reduced == "Yes" %}
+                  <span
+                    class="inline-flex items-center rounded-full bg-amber-500/90 text-[9px] font-semibold text-white px-1.5 py-0.5 shadow-sm"
+                    >Reduced</span
+                  >
+                  {% endif %}
                 </div>
 
+                <!-- Source badge -->
+                <div
+                  class="absolute bottom-1 left-1 rounded-full bg-black/60 text-[9px] text-white px-1.5 py-0.5"
+                >
+                  {{ p.source }}
+                </div>
+              </div>
+
+              <!-- Text / data column -->
+              <div class="flex flex-col flex-1 min-w-0">
+                <div class="text-sm font-semibold text-slate-900 line-clamp-2">
+                  {{ p.title }}
+                </div>
+
+                {% if p.address %}
+                <div class="mt-0.5 text-xs text-slate-600 line-clamp-1">
+                  {{ p.address }}
+                </div>
+                {% else %}
+                <div class="mt-0.5 text-xs text-slate-600 line-clamp-1">
+                  {{ p.location }}
+                </div>
+                {% endif %}
+
+                <!-- Meta row: beds / baths / EPC / tenure -->
+                <div class="mt-1 flex flex-wrap gap-1.5 text-[11px] text-slate-600">
+                  {% if p.beds %}
+                  <span
+                    class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200"
+                  >
+                    🛏 {{ p.beds }} bed{% if p.beds != "1" %}s{% endif %}
+                  </span>
+                  {% endif %}
+                  {% if p.baths %}
+                  <span
+                    class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200"
+                  >
+                    🛁 {{ p.baths }} bath{% if p.baths != "1" %}s{% endif %}
+                  </span>
+                  {% endif %}
+                  {% if p.epc_rating %}
+                  <span
+                    class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-100"
+                  >
+                    EPC {{ p.epc_rating }}
+                  </span>
+                  {% endif %}
+                  {% if p.tenure %}
+                  <span
+                    class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200"
+                  >
+                    {{ p.tenure }}
+                  </span>
+                  {% endif %}
+                </div>
+
+                <!-- Price + Yield row -->
+                <div class="mt-2 flex items-center flex-wrap gap-2 text-sm">
+                  <div class="font-semibold text-emerald-700">
+                    {{ p.price }}
+                  </div>
+
+                  {% if p.yield_display %}
+                  <div
+                    class="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-100 px-2 py-0.5"
+                  >
+                    <span
+                      class="text-[10px] font-semibold text-emerald-700 leading-none"
+                    >
+                      {{ p.yield_display }} gross
+                    </span>
+                    {% if p.yield_is_assumed %}
+                    <span class="text-[9px] text-amber-600 leading-none">
+                      AI assumption
+                    </span>
+                    {% else %}
+                    <span class="text-[9px] text-slate-500 leading-none">
+                      from listing
+                    </span>
+                    {% endif %}
+                  </div>
+                  {% endif %}
+                </div>
+
+                <!-- AI Summary -->
                 {% if p.analysis %}
                 <div
-                  class="mt-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5"
+                  class="mt-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2"
                 >
                   <div
-                    class="flex items-center justify-between mb-1.5 gap-2 flex-wrap"
+                    class="flex justify-between items-center text-[11px] text-slate-600"
                   >
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-xs">🤖</span>
-                      <span
-                        class="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-700"
-                      >
-                        AI Summary
-                      </span>
-                    </div>
-                    <span class="text-[10px] text-slate-400">
-                      Auto-generated from listing text
+                    <span class="inline-flex items-center gap-1">
+                      <span>🤖</span>
+                      <span class="font-medium">AI Summary</span>
                     </span>
+                    <span class="text-[10px] uppercase tracking-wide"
+                      >Auto-generated</span
+                    >
                   </div>
-                  <p
-                    class="text-[11px] leading-snug text-slate-700 whitespace-pre-line"
-                  >
-                    {{ p.analysis }}
-                  </p>
+                  <pre
+                    class="text-[11px] mt-1 whitespace-pre-line leading-snug text-slate-800"
+                  >{{ p.analysis }}</pre>
                 </div>
                 {% endif %}
               </div>
             </a>
             {% endfor %}
-            {% else %}
-            <p class="text-sm text-slate-500 px-1">
-              No results for the left site. Try a different location or site.
-            </p>
-            {% endif %}
-          </div>
-        </div>
-
-        <!-- Right Column -->
-        <div
-          class="bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col"
-        >
-          <div
-            class="px-4 sm:px-5 py-3 flex items-center justify-between border-b border-slate-200"
-          >
-            <div class="flex items-center gap-2">
-              <div
-                class="h-9 w-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 text-sm font-semibold"
-              >
-                R
-              </div>
-              <div>
-                <h2 class="text-sm font-semibold text-slate-900">
-                  {{ right_site|capitalize }} Results
-                </h2>
-                <p class="text-[11px] text-slate-500">
-                  {{ properties_right|length }} properties
-                </p>
-              </div>
-            </div>
-            <span
-              class="text-[11px] uppercase tracking-[0.14em] text-slate-500 bg-slate-50 border border-slate-200 rounded-full px-3 py-1"
-            >
-              Right column
-            </span>
-          </div>
-
-          <div
-            class="p-3 sm:p-4 space-y-3 overflow-y-auto max-h-[70vh] pr-1 sm:pr-2"
-          >
-            {% if properties_right %}
-            {% for p in properties_right %}
-            <a
-              href="{{ p.link }}"
-              target="_blank"
-              class="group flex gap-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/40 hover:shadow-sm transition p-2.5 sm:p-3"
-            >
-              {% if p.image_url %}
-              <div
-                class="flex-shrink-0 w-24 sm:w-28 h-24 overflow-hidden rounded-lg bg-slate-100"
-              >
-                <img
-                  src="{{ p.image_url }}"
-                  alt="Property image"
-                  class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform"
-                  loading="lazy"
-                />
-              </div>
-              {% else %}
-              <div
-                class="flex-shrink-0 w-24 sm:w-28 h-24 rounded-lg bg-slate-100 flex items-center justify-center text-[11px] text-slate-400"
-              >
-                No image
-              </div>
-              {% endif %}
-
-              <div class="flex flex-col justify-between flex-1 min-w-0">
-                <div>
-                  <div
-                    class="text-sm font-semibold text-slate-900 line-clamp-2"
-                  >
-                    {{ p.title }}
-                  </div>
-                  <div
-                    class="mt-1 flex items-center gap-1.5 text-[11px] text-slate-600"
-                  >
-                    <span class="text-slate-400">📍</span>
-                    <span class="truncate">{{ p.location }}</span>
-                  </div>
-                </div>
-
-                <div
-                  class="mt-2 flex flex-wrap items-center justify-between gap-2"
-                >
-                  <span
-                    class="inline-flex items-baseline gap-1 text-sm font-semibold text-emerald-700"
-                  >
-                    {{ p.price }}
-                  </span>
-                  <div class="flex items-center gap-1.5">
-                    <span
-                      class="text-[10px] uppercase tracking-[0.14em] text-slate-600 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200"
-                    >
-                      {{ p.source }}
-                    </span>
-                    <span
-                      class="hidden sm:inline-flex items-center text-[10px] text-slate-500 gap-1"
-                    >
-                      <span
-                        class="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                      ></span>
-                      AI analysed
-                    </span>
-                  </div>
-                </div>
-
-                {% if p.analysis %}
-                <div
-                  class="mt-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5"
-                >
-                  <div
-                    class="flex items-center justify-between mb-1.5 gap-2 flex-wrap"
-                  >
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-xs">🤖</span>
-                      <span
-                        class="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-700"
-                      >
-                        AI Summary
-                      </span>
-                    </div>
-                    <span class="text-[10px] text-slate-400">
-                      Auto-generated from listing text
-                    </span>
-                  </div>
-                  <p
-                    class="text-[11px] leading-snug text-slate-700 whitespace-pre-line"
-                  >
-                    {{ p.analysis }}
-                  </p>
-                </div>
-                {% endif %}
-              </div>
-            </a>
-            {% endfor %}
-            {% else %}
-            <p class="text-sm text-slate-500 px-1">
-              No results for the right site. Try a different location or site.
-            </p>
-            {% endif %}
           </div>
         </div>
       </section>
       {% endif %}
-
-      <!-- Footer -->
-      <footer
-        class="mt-6 sm:mt-8 mb-2 text-[11px] text-slate-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
-      >
-        <p>
-          Client demo.
-        </p>
-        <p class="text-slate-500">
-          Built for demo only.
-        </p>
-      </footer>
     </div>
 
-    <!-- Loading + button script -->
     <script>
-      window.addEventListener("DOMContentLoaded", function () {
-        const form = document.getElementById("compareForm");
-        const overlay = document.getElementById("loadingOverlay");
-        const button = document.getElementById("compareButton");
+      const form = document.getElementById("compareForm");
+      const overlay = document.getElementById("loadingOverlay");
+      const button = document.getElementById("compareButton");
 
-        if (form && overlay) {
-          form.addEventListener("submit", function () {
-            // Show loading overlay
-            overlay.classList.remove("hidden");
-            overlay.classList.add("flex");
-
-            // Disable button and update label
-            if (button) {
-              button.disabled = true;
-              button.classList.add("opacity-70", "cursor-not-allowed");
-              const labelSpan = button.querySelector("span.label");
-              if (labelSpan) {
-                labelSpan.textContent = "Scraping…";
-              }
-            }
-          });
-        }
+      form.addEventListener("submit", () => {
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+        button.disabled = true;
       });
     </script>
   </body>
